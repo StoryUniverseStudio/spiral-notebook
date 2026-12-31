@@ -1,24 +1,57 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "spiral-notebook",
   "title": "Spiral notebook",
   "description": "One adjustable wire-bound notebook for Blender, with card covers.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/spiral-notebook",
-  "tags": [
-    "college",
-    "modern",
-    "notebook",
-    "office",
-    "paper",
-    "school",
-    "stationery"
-  ],
+  "tags": ["college", "modern", "notebook", "office", "paper", "school", "stationery"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "notebook", "name": "Notebook", "offer": {"kind": "node_group", "name": "Spiral notebook"}, "settings": {"Seed": 1}},
+    {
+      "id": "notebook-thick",
+      "name": "Notebook thick",
+      "offer": {"kind": "node_group", "name": "Spiral notebook"},
+      "settings": {"Seed": 2, "Thickness": 0.022}
+    },
+    {
+      "id": "pocket-notebook",
+      "name": "Pocket notebook",
+      "offer": {"kind": "node_group", "name": "Spiral notebook"},
+      "settings": {"Seed": 3, "Height": 0.127, "Width": 0.076, "Thickness": 0.006}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Spiral notebook",
+        "kind": "node_group",
+        "file": "Spiral notebook.blend",
+        "settings": [
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.267, "min": 0.06, "max": 0.5},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.203, "min": 0.05, "max": 0.4},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.009, "min": 0.003, "max": 0.05},
+          {"name": "Wire width", "type": "number", "unit": "m", "default": 0.0011, "min": 0.0004, "max": 0.003},
+          {"name": "Loop spacing", "type": "number", "unit": "m", "default": 0.0085, "min": 0.004, "max": 0.03},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Cover", "Pages", "Wire"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Spiral notebook", "kind": "object", "file": "Spiral notebook.blend"}
+    ]
   }
 }
